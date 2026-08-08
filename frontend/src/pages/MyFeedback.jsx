@@ -12,6 +12,7 @@ import {
   ResponsiveContainer
 } from 'recharts';
 import { TrendingUp, FileText, Calendar } from 'lucide-react';
+import { API_URL } from '../config';
 
 const MyFeedback = () => {
   const [feedbacks, setFeedbacks] = useState([]);
@@ -21,7 +22,7 @@ const MyFeedback = () => {
   useEffect(() => {
     const fetchFeedback = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/feedback/my-feedback', {
+        const { data } = await axios.get(`${API_URL}/api/feedback/my-feedback`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         setFeedbacks(data);

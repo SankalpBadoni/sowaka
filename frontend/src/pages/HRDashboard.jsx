@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../App';
 import { Users, FileText, AlertCircle, CheckCircle2 } from 'lucide-react';
+import { API_URL } from '../config';
 
 const HRDashboard = () => {
   const [dashboardData, setDashboardData] = useState([]);
@@ -11,7 +12,7 @@ const HRDashboard = () => {
   useEffect(() => {
     const fetchDashboard = async () => {
       try {
-        const { data } = await axios.get('http://localhost:5000/api/feedback/hr-dashboard', {
+        const { data } = await axios.get(`${API_URL}/api/feedback/hr-dashboard`, {
           headers: { Authorization: `Bearer ${user.token}` }
         });
         // Filter out cases where there is a message but no data (e.g. no active cycle)

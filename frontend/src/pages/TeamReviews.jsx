@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { useAuth } from '../App';
 import { ClipboardList, CheckCircle, User, ChevronRight, AlertCircle } from 'lucide-react';
+import { API_URL } from '../config';
 
 const DEFAULT_METRICS = {
   ownership: { score: 3, comment: '' },
@@ -25,7 +26,7 @@ const TeamReviews = () => {
 
   const fetchPendingReviews = async () => {
     try {
-      const { data } = await axios.get('http://localhost:5000/api/feedback/team-reviews', {
+      const { data } = await axios.get(`${API_URL}/api/feedback/team-reviews`, {
         headers: { Authorization: `Bearer ${user.token}` }
       });
       setPendingReviews(data);
@@ -54,7 +55,7 @@ const TeamReviews = () => {
     e.preventDefault();
     setSubmitting(true);
     try {
-      await axios.put(`http://localhost:5000/api/feedback/${selectedReview._id}/submit`, 
+      await axios.put(`${API_URL}/api/feedback/${selectedReview._id}/submit`, 
         { metrics },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
